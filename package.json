@@ -1,0 +1,6 @@
+{
+  "name": "@medot/plugin-h3",
+  "version": "0.1.0",
+  "type": "module",
+  "files": ["frontend", "medot-template.json", "README.md"]
+}
