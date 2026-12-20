@@ -9,15 +9,15 @@ const canvas = useAssetCanvasStore();
 const models = useLocalModelSettingsStore();
 const { t } = useI18n();
 const recipe = computed(() => canvas.getNode(props.nodeId)?.generation);
-const precision = computed(() => recipe.value?.referenceMode === 'templateAppearance' ? recipe.value.h3Quantization ?? 'auto' : 'auto');
+const precision = computed(() => recipe.value?.referenceMode === 'templateAppearance' ? (recipe.value.h3Quantization === 'int8' ? 'int8' : 'auto') : 'auto');
 const effective = computed(() => models.settings?.defaults.find((entry) => entry.family === 'h3')?.effective);
 onMounted(() => { void models.load(); });
 function change(event: Event): void {
   if (!(event.target instanceof HTMLSelectElement) || recipe.value?.referenceMode !== 'templateAppearance') return;
   const { h3Quantization: _precision, ...value } = recipe.value;
   if (event.target.value === 'auto') canvas.setGenerationRecipe(props.nodeId, value);
-  else if (event.target.value === 'int8' || event.target.value === 'int4') {
-    canvas.setGenerationRecipe(props.nodeId, { ...value, h3Quantization: event.target.value as 'int8' | 'int4' });
+  else if (event.target.value === 'int8') {
+    canvas.setGenerationRecipe(props.nodeId, { ...value, h3Quantization: 'int8' });
   }
 }
 </script>
@@ -33,7 +33,6 @@ function change(event: Event): void {
     >
       <option value="auto">{{ t('app.localModels.auto') }}{{ effective ? ` · ${effective.toUpperCase()}` : '' }}</option>
       <option value="int8">INT8</option>
-      <option value="int4">INT4</option>
     </select>
   </label>
   <p data-testid="generation-h3-hint">
