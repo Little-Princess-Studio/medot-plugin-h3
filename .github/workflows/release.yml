@@ -1,0 +1,16 @@
+name: Release Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    uses: Little-Princess-Studio/medot-official-plugin-registry/.github/workflows/publish-plugin.yml@main
+    with:
+      plugin_name: 'H3 Walking Video'
+      plugin_description: 'Local H3 walking video models and precision controls. Official cloud API is not integrated.'
+      target: 'any'
+    secrets: inherit
